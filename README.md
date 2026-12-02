@@ -2,8 +2,13 @@
 
 [![Tests](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml)
 [![ANOFM scraper](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml)
-[![GitHub Pages](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/pages.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/pages.yml)
+[![Version](https://img.shields.io/badge/version-0.3.0-blue)](CHANGELOG.md)
+[![Test Results](https://img.shields.io/badge/test--results-TXT-9b59b6)](docs/test-results/offline-tests.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fpeviitor.ro&label=peviitor.ro)](https://peviitor.ro/)
+[![API](https://img.shields.io/website?url=https%3A%2F%2Fapi.peviitor.ro%2F&label=api.peviitor.ro)](https://api.peviitor.ro/)
+[![GitHub Pages](https://img.shields.io/github/deployments/peviitor-scrapers/sistemplast-sa-python-scraper/github-pages?label=GitHub%20Pages)](https://peviitor-scrapers.github.io/sistemplast-sa-python-scraper/)
 
 Scraper pentru joburile **SISTEMPLAST SA** (CUI **11438007**) din ANOFM, pentru [peviitor.ro](https://peviitor.ro/).
 
