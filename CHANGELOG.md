@@ -1,5 +1,11 @@
 # Istoric
 
+## 0.2.0 — 2026-12-02
+
+- Badge-uri pentru teste, scraper, GitHub Pages și licență în README.
+- Pagină de prezentare cu ofertele ANOFM și export numai din datele filtrate.
+- Workflow pentru publicarea GitHub Pages la push și după rulările reușite ale scraperului.
+
 ## 0.1.0 — 2026-12-02
 
 - Adaptare cerută: citirea JSON-ului complet în memorie, apoi selecția câmpurilor și construirea jobului fără datele excluse, după modelul colegei.

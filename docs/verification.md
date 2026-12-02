@@ -31,3 +31,7 @@ Descrierile, contactele, CV-urile și datele candidaților/aplicațiilor sunt ex
 ## Următorii pași
 
 Trimiterea corecției și a raportului în repository-ul GitHub existent, apoi activarea uploadului programat și verificarea primei rulări GitHub Actions.
+
+## Prezentare repository
+
+Au fost pregătite badge-urile README, pagina docs/index.html și workflow-ul GitHub Pages. Cele 28 de teste offline au trecut, inclusiv filtrarea datelor publicate în pagină. Activarea Pages, prima publicare și setarea About/topics pe GitHub rămân de efectuat de inițiatoare.

@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-12-02T13:21:16.995248+00:00",
+  "jobs": [
+    {
+      "url": "https://mediere.anofm.ro/app/module/mediere/job/3461214",
+      "title": "TINICHIGIU ÎN CONSTRUCTII",
+      "company": "SISTEMPLAST SA",
+      "cif": "11438007",
+      "date": "2026-12-02T13:21:17Z",
+      "status": "scraped",
+      "location": [
+        "Râmnicu Vâlcea"
+      ],
+      "workmode": "on-site",
+      "expirationdate": "2027-02-10T23:59:59Z"
+    }
+  ]
+}

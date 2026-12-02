@@ -1,6 +1,13 @@
 # SISTEMPLAST SA — scraper Python
 
+[![Tests](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml)
+[![ANOFM scraper](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml)
+[![GitHub Pages](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/pages.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Scraper pentru joburile **SISTEMPLAST SA** (CUI **11438007**) din ANOFM, pentru [peviitor.ro](https://peviitor.ro/).
+
+[Prezentare și oferte — GitHub Pages](https://peviitor-scrapers.github.io/sistemplast-sa-python-scraper/)
 
 ## Sursă
 
@@ -41,6 +48,8 @@ python scraper.py --upload      # publicare și verificarea indexării
 ```
 
 Workflow-ul din `.github/workflows/` este configurat zilnic, cu teste și dry-run. Pentru upload programat, setează variabila repository-ului `PEVIITOR_UPLOAD_ENABLED=true`.
+
+Pagina de prezentare se publică prin workflow-ul **GitHub Pages** și se actualizează după rulările reușite ale scraperului. Configurare inițială: **Settings → Pages → Source: GitHub Actions**. Topics: `job-seeker-ro-spider`, `peviitor-ro`.
 
 ## Detalii
 

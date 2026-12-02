@@ -1,3 +1,5 @@
+test_export_filters_extra_fields_and_does_not_copy_state (test_pages.PagesTests.test_export_filters_extra_fields_and_does_not_copy_state) ... ok
+test_failed_scrape_or_wrong_company_prevents_export (test_pages.PagesTests.test_failed_scrape_or_wrong_company_prevents_export) ... ok
 test_cli_stdout_and_stderr_do_not_leak_source_extras (test_privacy.PrivacyTests.test_cli_stdout_and_stderr_do_not_leak_source_extras) ... ok
 test_complete_http_response_is_filtered_before_returning_offers (test_privacy.PrivacyTests.test_complete_http_response_is_filtered_before_returning_offers) ... ok
 test_dry_run_persisted_files_are_minimized (test_privacy.PrivacyTests.test_dry_run_persisted_files_are_minimized) ... ok
@@ -26,6 +28,6 @@ test_pagination_fetches_every_offer_and_filters_by_cui_each_time (test_scraper.S
 test_pagination_refuses_repeated_page_or_id_or_missing_rows (test_scraper.SourceTests.test_pagination_refuses_repeated_page_or_id_or_missing_rows) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 0.247s
+Ran 28 tests in 0.437s
 
 OK
