@@ -67,6 +67,12 @@ class ReadOnlyPeviitor:
 
 
 class PrivacyTests(unittest.TestCase):
+    def setUp(self):
+        registry = patch("src.runner.validate_company", return_value={
+            "cif": COMPANY_CIF, "company": COMPANY_NAME, "status": "active", "mode": "fresh", "source": "test"})
+        registry.start()
+        self.addCleanup(registry.stop)
+
     def assert_no_extras(self, value):
         serialized = json.dumps(value, ensure_ascii=False)
         for field, sentinel in SENTINELS.items():

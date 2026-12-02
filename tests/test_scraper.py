@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from src.anofm import build_jobs, fetch_offers
 from src.config import ANOFM_API, COMPANY_CIF, COMPANY_NAME, PEVIITOR_API, SCRAPER_FILE
@@ -194,6 +194,12 @@ class PublishingFake:
 
 
 class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        registry = patch("src.runner.validate_company", return_value={
+            "cif": COMPANY_CIF, "company": COMPANY_NAME, "status": "active", "mode": "fresh", "source": "test"})
+        registry.start()
+        self.addCleanup(registry.stop)
+
     def test_upload_creates_company_then_verifies_and_records_audit(self):
         api = PublishingFake()
         with tempfile.TemporaryDirectory() as directory:

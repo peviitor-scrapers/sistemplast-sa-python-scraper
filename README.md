@@ -57,3 +57,4 @@ Pagina de prezentare se publică prin workflow-ul **GitHub Pages** și se actual
 - Regimul de muncă este mapat la `on-site`, `hybrid` sau `remote` când este cunoscut.
 - O ofertă ANOFM produce un singur job, indiferent de numărul posturilor disponibile.
 - [Raportul verificărilor și limitările cunoscute](docs/verification.md).
+- [Validare ANAF, curățare, recuperare și verificarea șablonului](docs/maintenance.md).

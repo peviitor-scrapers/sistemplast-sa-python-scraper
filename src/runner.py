@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .anofm import build_jobs, fetch_offers, local_today
+from .anaf import validate_company
 from .config import COMPANY_CIF, COMPANY_NAME, DATA_DIR, DEFAULT_MAX_AGE, JOB_FIELDS
 from .http_client import Client, ScraperError
 from .peviitor import Peviitor, matches
@@ -22,6 +23,10 @@ def run(*, upload=False, data_dir=DATA_DIR, max_age=DEFAULT_MAX_AGE, page_size=1
                   "last_run": datetime.now(timezone.utc).isoformat(), "phase": "fetching",
                   "uploaded_this_run": 0, "verified_this_run": 0, "error": None})
     try:
+        validation = validate_company(data_dir=data_dir, today=today)
+        state["company_validation"] = validation
+        if validation["status"] == "inactive":
+            raise ScraperError("Company registry reports inactive; no jobs will be published.")
         offers, last_page = fetch_offers(client, page_size)
         jobs, rejected = build_jobs(offers, today, max_age)
         for job in jobs:
@@ -60,6 +65,8 @@ def run(*, upload=False, data_dir=DATA_DIR, max_age=DEFAULT_MAX_AGE, page_size=1
         store.save()
         if upload and candidates:
             if company is None:
+                if validation["status"] != "active" or validation["mode"] not in ("fresh", "cache"):
+                    raise ScraperError("Company creation requires a fresh or current cached registry validation.")
                 peviitor.save_company(None, today)
                 # The API commits asynchronously; confirm before publishing any job.
                 for attempt in range(3):

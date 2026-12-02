@@ -1,7 +1,8 @@
 import time
+import re
 from urllib.parse import urlencode
 
-from .config import CAREER_PAGE, COMPANY_CIF, COMPANY_NAME, JOB_FIELDS, PEVIITOR_API, SCRAPER_FILE, WEBSITE
+from .config import ANOFM_JOB, CAREER_PAGE, COMPANY_CIF, COMPANY_NAME, JOB_FIELDS, PEVIITOR_API, SCRAPER_FILE, WEBSITE
 from .http_client import HTTPFailure, ScraperError
 
 
@@ -67,11 +68,43 @@ class Peviitor:
         payload = dict(current or {})
         payload.update({"id": COMPANY_CIF, "company": COMPANY_NAME, "status": "activ",
                         "scraperFile": SCRAPER_FILE, "lastScraped": today.isoformat()})
-        payload.setdefault("website", [WEBSITE])
-        payload.setdefault("career", [CAREER_PAGE])
+        if not payload.get("website"):
+            payload["website"] = [WEBSITE]
+        if not payload.get("career"):
+            payload["career"] = [CAREER_PAGE]
         result = self.client.json("PUT", PEVIITOR_API + "/firme/company/add/", payload)
         if result.get("success") is not True or str(result.get("id")) != COMPANY_CIF:
             raise ScraperError("Peviitor did not confirm the company upsert.")
+
+    def delete_one(self, job):
+        if not isinstance(job, dict) or not isinstance(job.get("title"), str) or not job["title"].strip():
+            raise ScraperError("Delete refused: missing indexed job identity.")
+        url = job.get("url", "")
+        if (not re.fullmatch(re.escape(ANOFM_JOB) + r"[1-9][0-9]*", url)
+                or not matches(job, job)):
+            raise ScraperError("Delete refused: invalid SISTEMPLAST ANOFM identity.")
+        company = self.company()
+        if not company or company.get("scraperFile") != SCRAPER_FILE:
+            raise ScraperError("Delete refused: this scraper does not own the company record.")
+        current = self.existing_jobs().get(url)
+        if current is None:
+            return
+        if not matches(current, job):
+            raise ScraperError("Delete refused: indexed job identity changed.")
+        try:
+            result = self.client.json("DELETE", PEVIITOR_API + "/scraper/jobs/delete/", {"url": url})
+        except HTTPFailure as error:
+            if error.status != 404 or error.api_error != "No matching jobs found":
+                raise
+        else:
+            if result.get("success") is not True or type(result.get("count")) is not int or result["count"] != 1:
+                raise ScraperError("Delete response did not confirm exactly one job.")
+        for attempt in range(3):
+            if url not in self.existing_jobs():
+                return
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+        raise ScraperError("Deletion not confirmed in search; inspect before retrying.")
 
     def upload_one(self, job):
         if set(job) - JOB_FIELDS:

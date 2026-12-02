@@ -35,3 +35,7 @@ Trimiterea corecției și a raportului în repository-ul GitHub existent, apoi a
 ## Prezentare repository
 
 Au fost pregătite badge-urile README, pagina docs/index.html și workflow-ul GitHub Pages. Cele 28 de teste offline au trecut, inclusiv filtrarea datelor publicate în pagină. Activarea Pages, prima publicare și setarea About/topics pe GitHub rămân de efectuat de inițiatoare.
+
+## Cele patru componente de mentenanță
+
+Validarea ANAF/CUIScan cu cache, verificarea aprofundată/curățarea, monitorizarea șablonului și recuperarea firmei au fost implementate local. Au trecut 50 de teste offline. Verificarea reală a firmei a folosit fallback-ul CUIScan; dry-run-ul scraperului și al verificării aprofundate au găsit aceeași ofertă activă, fără candidat de ștergere. Recuperarea în dry-run a confirmat că firma există și este completă. Șablonul monitorizat corespunde baseline-ului. Nu s-au efectuat uploaduri, ștergeri sau modificări ale firmei în producție. Workflow-urile noi trebuie trimise și verificate pe GitHub.

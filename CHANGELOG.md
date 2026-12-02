@@ -1,5 +1,13 @@
 # Istoric
 
+## 0.3.0 — 2026-12-02
+
+- Validare ANAF/CUIScan cu cache și fallback explicit înainte de scraping.
+- Verificare aprofundată ANOFM și curățare explicită, limitată la auditul scraperului.
+- Recuperarea separată a firmei, cu verificare implicită fără modificări.
+- Monitorizarea schimbărilor subfolderului Python din șablonul de referință.
+- Workflow-uri și teste pentru cele patru componente.
+
 ## 0.2.0 — 2026-12-02
 
 - Badge-uri pentru teste, scraper, GitHub Pages și licență în README.
