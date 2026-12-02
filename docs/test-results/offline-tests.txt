@@ -1,0 +1,30 @@
+test_cli_stdout_and_stderr_do_not_leak_source_extras (test_privacy.PrivacyTests.test_cli_stdout_and_stderr_do_not_leak_source_extras) ... ok
+test_complete_http_response_is_filtered_before_returning_offers (test_privacy.PrivacyTests.test_complete_http_response_is_filtered_before_returning_offers) ... ok
+test_dry_run_persisted_files_are_minimized (test_privacy.PrivacyTests.test_dry_run_persisted_files_are_minimized) ... ok
+test_job_payload_is_allowlisted_and_has_no_descriptions_or_contacts (test_privacy.PrivacyTests.test_job_payload_is_allowlisted_and_has_no_descriptions_or_contacts) ... ok
+test_source_fetch_returns_only_allowlisted_fields (test_privacy.PrivacyTests.test_source_fetch_returns_only_allowlisted_fields) ... ok
+test_upload_boundary_refuses_unexpected_fields_before_any_request (test_privacy.PrivacyTests.test_upload_boundary_refuses_unexpected_fields_before_any_request) ... ok
+test_company_identity_and_scraper_ownership_are_checked (test_scraper.ApiTests.test_company_identity_and_scraper_ownership_are_checked) ... ok
+test_company_replacement_preserves_existing_metadata (test_scraper.ApiTests.test_company_replacement_preserves_existing_metadata) ... ok
+test_known_expiration_limitation_does_not_hide_other_verification (test_scraper.ApiTests.test_known_expiration_limitation_does_not_hide_other_verification) ... ok
+test_only_the_documented_no_jobs_response_means_empty_search (test_scraper.ApiTests.test_only_the_documented_no_jobs_response_means_empty_search) ... ok
+test_search_reads_additional_pages (test_scraper.ApiTests.test_search_reads_additional_pages) ... ok
+test_upload_must_accept_exactly_one_job (test_scraper.ApiTests.test_upload_must_accept_exactly_one_job) ... ok
+test_verification_requires_identity_and_optional_location_and_workmode (test_scraper.ApiTests.test_verification_requires_identity_and_optional_location_and_workmode) ... ok
+test_company_identity_conflict_aborts_before_upload (test_scraper.RunnerTests.test_company_identity_conflict_aborts_before_upload) ... ok
+test_corrupt_state_is_preserved_instead_of_reset (test_scraper.RunnerTests.test_corrupt_state_is_preserved_instead_of_reset) ... ok
+test_interrupted_upload_is_recovered_without_second_publication (test_scraper.RunnerTests.test_interrupted_upload_is_recovered_without_second_publication) ... ok
+test_no_active_offer_does_not_create_company_or_upload (test_scraper.RunnerTests.test_no_active_offer_does_not_create_company_or_upload) ... ok
+test_recovery_keeps_pending_when_optional_field_verification_still_fails (test_scraper.RunnerTests.test_recovery_keeps_pending_when_optional_field_verification_still_fails) ... ok
+test_unavailable_job_page_prevents_mutation (test_scraper.RunnerTests.test_unavailable_job_page_prevents_mutation) ... ok
+test_upload_audit_stops_republication_if_search_no_longer_returns_job (test_scraper.RunnerTests.test_upload_audit_stops_republication_if_search_no_longer_returns_job) ... ok
+test_upload_creates_company_then_verifies_and_records_audit (test_scraper.RunnerTests.test_upload_creates_company_then_verifies_and_records_audit) ... ok
+test_expiry_today_is_still_valid_and_unknown_optional_values_are_omitted (test_scraper.SourceTests.test_expiry_today_is_still_valid_and_unknown_optional_values_are_omitted) ... ok
+test_invalid_offers_are_rejected_without_inventing_values (test_scraper.SourceTests.test_invalid_offers_are_rejected_without_inventing_values) ... ok
+test_pagination_fetches_every_offer_and_filters_by_cui_each_time (test_scraper.SourceTests.test_pagination_fetches_every_offer_and_filters_by_cui_each_time) ... ok
+test_pagination_refuses_repeated_page_or_id_or_missing_rows (test_scraper.SourceTests.test_pagination_refuses_repeated_page_or_id_or_missing_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.246s
+
+OK

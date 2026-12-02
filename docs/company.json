@@ -1,0 +1,8 @@
+{
+  "id": "11438007",
+  "company": "SISTEMPLAST SA",
+  "status": "activ",
+  "website": ["https://sistemplast.ro"],
+  "career": ["https://sistemplast.ro/cariere"],
+  "scraperFile": "sistemplast-sa-python-scraper/scraper.py"
+}
