@@ -31,6 +31,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Generate HTML test reports
+        run: python -X utf8 -m scripts.test_report
       - name: Refresh minimized jobs without publishing to peviitor
         run: python -X utf8 scraper.py --dry-run
       - name: Generate presentation data

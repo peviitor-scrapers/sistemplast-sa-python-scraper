@@ -50,6 +50,6 @@ test_pagination_fetches_every_offer_and_filters_by_cui_each_time (test_scraper.S
 test_pagination_refuses_repeated_page_or_id_or_missing_rows (test_scraper.SourceTests.test_pagination_refuses_repeated_page_or_id_or_missing_rows) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 0.676s
+Ran 50 tests in 0.577s
 
 OK
