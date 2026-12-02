@@ -9,3 +9,5 @@
 - Minimizarea câmpurilor, teste de confidențialitate și validare funcțională.
 - Publicare explicită, confirmarea indexării, audit și reluare după întrerupere.
 - Workflow-uri pregătite pentru teste și rulare zilnică, fără publicare activată implicit.
+
+- Corectarea verificării locației pentru răspunsuri peviitor îmbogățite cu țara; păstrarea avertizării despre expirare și la recuperarea publicării.

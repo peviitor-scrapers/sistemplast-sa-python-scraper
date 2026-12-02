@@ -148,6 +148,16 @@ class ApiTests(unittest.TestCase):
         api.existing_jobs = Mock(return_value={expected["url"]: actual})
         self.assertEqual(api.verify_one(expected, attempts=1), actual)
 
+    def test_verification_accepts_country_enrichment_but_requires_submitted_city(self):
+        expected = job()
+        api = Peviitor(Mock())
+        actual = {**expected, "location": ["Râmnicu Vâlcea", "Romania"]}
+        api.existing_jobs = Mock(return_value={expected["url"]: actual})
+        self.assertEqual(api.verify_one(expected, attempts=1), actual)
+        api.existing_jobs.return_value = {expected["url"]: {**actual, "location": ["București", "Romania"]}}
+        with self.assertRaises(ScraperError):
+            api.verify_one(expected, attempts=1)
+
 
 class PublishingFake:
     """In-memory destination, independent of production peviitor."""

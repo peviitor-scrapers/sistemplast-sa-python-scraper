@@ -43,7 +43,10 @@ def run(*, upload=False, data_dir=DATA_DIR, max_age=DEFAULT_MAX_AGE, page_size=1
                     raise ScraperError("Pending state belongs to another company or is malformed.")
                 if matches(existing.get(old_job.get("url"), {}), old_job):
                     # Repeat the same optional-field checks as a fresh publication.
-                    peviitor.verify_one(old_job)
+                    actual = peviitor.verify_one(old_job)
+                    if old_job.get("expirationdate") and actual.get("expirationdate") != old_job["expirationdate"]:
+                        state["expirationdate_persisted"] = False
+                        state["warning"] = "Current peviitor upload may drop expirationdate; source expiry remains in data/jobs.json."
                     store.record_uploaded(old_job["url"])
                     pending.remove(old_job)
         candidates = [job for job in jobs if job["url"] not in existing and job["url"] not in store.uploaded]

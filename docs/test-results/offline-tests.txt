@@ -10,6 +10,7 @@ test_known_expiration_limitation_does_not_hide_other_verification (test_scraper.
 test_only_the_documented_no_jobs_response_means_empty_search (test_scraper.ApiTests.test_only_the_documented_no_jobs_response_means_empty_search) ... ok
 test_search_reads_additional_pages (test_scraper.ApiTests.test_search_reads_additional_pages) ... ok
 test_upload_must_accept_exactly_one_job (test_scraper.ApiTests.test_upload_must_accept_exactly_one_job) ... ok
+test_verification_accepts_country_enrichment_but_requires_submitted_city (test_scraper.ApiTests.test_verification_accepts_country_enrichment_but_requires_submitted_city) ... ok
 test_verification_requires_identity_and_optional_location_and_workmode (test_scraper.ApiTests.test_verification_requires_identity_and_optional_location_and_workmode) ... ok
 test_company_identity_conflict_aborts_before_upload (test_scraper.RunnerTests.test_company_identity_conflict_aborts_before_upload) ... ok
 test_corrupt_state_is_preserved_instead_of_reset (test_scraper.RunnerTests.test_corrupt_state_is_preserved_instead_of_reset) ... ok
@@ -25,6 +26,6 @@ test_pagination_fetches_every_offer_and_filters_by_cui_each_time (test_scraper.S
 test_pagination_refuses_repeated_page_or_id_or_missing_rows (test_scraper.SourceTests.test_pagination_refuses_repeated_page_or_id_or_missing_rows) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.246s
+Ran 26 tests in 0.247s
 
 OK

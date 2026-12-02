@@ -83,9 +83,16 @@ class Peviitor:
     def verify_one(self, job, attempts=3):
         for attempt in range(attempts):
             actual = self.existing_jobs().get(job["url"], {})
+            # Search can enrich location with a country. Every submitted city
+            # must remain present, but extra source-independent labels are allowed.
+            locations = actual.get("location")
+            location_matches = ("location" not in job or
+                                isinstance(locations, list) and
+                                set(job["location"]).issubset(locations))
             if (matches(actual, job)
-                    and all(actual.get(key) == job[key] for key in ("location", "workmode") if key in job)):
+                    and location_matches
+                    and ("workmode" not in job or actual.get("workmode") == job["workmode"])):
                 return actual
             if attempt + 1 < attempts:
                 time.sleep(2 ** attempt)
-        raise ScraperError("Upload not confirmed in peviitor search; pending state was preserved.")
+        raise ScraperError("Upload not confirmed: missing job or mismatched identity/location/workmode; pending state was preserved.")

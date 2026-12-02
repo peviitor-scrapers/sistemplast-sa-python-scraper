@@ -1,35 +1,33 @@
-# Verificare inițială — 2 decembrie 2026
+# Verificare — SISTEMPLAST SA, CUI 11438007
 
-## Rezultate reale, fără publicare
+Verificat la 2 decembrie 2026, conform capitolului 13 din scraper-doc.
 
-- Identitate: **SISTEMPLAST SA, CUI 11438007**, verificată în [cuifirma.ro](https://cuifirma.ro/firme/11438007-sistemplast-sa).
-- Au fost verificate repository-urile publice ale organizației peviitor-scrapers și repository-uri istorice ale peviitor-ro; nu a fost găsită o implementare pentru SISTEMPLAST/11438007. Această constatare privește sursele publice consultate, nu repository-uri private.
-- API-ul de firme peviitor a returnat zero înregistrări pentru CUI 11438007. Căutarea după companie a returnat `No jobs found`.
-- `python -X utf8 scraper.py --dry-run` a terminat cu exit code 0.
-- Începutul rulării: `2026-12-02T12:20:45.910685+00:00` (14:20:45 în România).
-- ANOFM: o ofertă citită, o ofertă validă, zero respingeri.
-- Job candidat: [TINICHIGIU ÎN CONSTRUCTII, oferta 3461214](https://mediere.anofm.ro/app/module/mediere/job/3461214), Râmnicu Vâlcea, on-site.
-- URL-ul public al ofertei a răspuns HTTP 200 fără redirecționare către altă pagină.
-- **Zero joburi publicate; firma nu a fost creată în peviitor.**
+## Rezultate
 
-## Teste locale
+- Identitatea juridică a firmei a fost verificată în cuifirma.ro.
+- Înainte de publicare, firma și joburile sale lipseau din API-ul peviitor; nu a fost găsit un scraper public pentru această firmă în sursele consultate.
+- Sursa este ANOFM, conform indicațiilor din meeting relatate de inițiatoare.
+- Cele 26 de teste offline au trecut; raport: `test-results/offline-tests.txt`.
+- Dry-run-ul real a găsit o ofertă validă pentru CUI 11438007.
+- Prima publicare a fost acceptată de API; firma a fost creată și jobul a fost găsit în căutarea reală.
+- URL, titlu, companie, CUI, localitate și workmode au fost verificate în API.
+- Verificarea locației a fost corectată să accepte țara adăugată de API, păstrând verificarea localității trimise.
+- Inițiatoarea a confirmat apariția jobului în interfața peviitor și deschiderea anunțului ANOFM la click.
+- Reluarea comenzii a încheiat cu `upload_complete`: zero uploaduri noi, o ofertă deja existentă, zero publicări pending.
+- Auditul local conține exact o dată URL-ul ofertei, iar `uploaded_urls_total` este 1.
 
-Raportul reproductibil este în `docs/test-results/offline-tests.txt`. Testele nu trimit cereri către servicii reale.
+## Oferta verificată
 
-Acoperă minimizarea datelor (inclusiv sentinele fictive în descrieri/contacte/CV-uri), datele invalide/expirate, CUI greșit, paginare incompletă sau repetată, răspunsuri API ambigue, păstrarea metadatelor firmei, confirmarea indexării, deduplicarea și recuperarea după o publicare întreruptă. Simulările uploadului nu demonstrează că un upload real a fost efectuat.
+[TINICHIGIU ÎN CONSTRUCTII — ANOFM #3461214](https://mediere.anofm.ro/app/module/mediere/job/3461214), SISTEMPLAST SA, CUI 11438007, Râmnicu Vâlcea, on-site.
 
-## Ce rămâne
+## Minimizarea datelor
 
-- Crearea repository-ului în organizația `peviitor-scrapers`, commit și push.
-- Rularea explicită `--upload` pentru crearea firmei și publicare, urmată de verificarea în căutarea reală peviitor.
-- Activarea și observarea workflow-urilor pe GitHub; momentan există doar fișierele de configurare.
+Descrierile, contactele, CV-urile și datele candidaților/aplicațiilor sunt excluse din joburile salvate, loguri și upload. JSON-ul ANOFM complet este primit în memorie, apoi sunt selectate câmpurile necesare. Nu este salvat răspunsul brut; nu se afirmă absența datelor excluse din memoria temporară.
 
-Sursa ANOFM diferă de recomandarea paginii proprii a angajatorului din capitolul 09; această alegere a fost cerută explicit pentru proiect. Nu declarăm toate capitolele documentației încheiate.
+## Limitare observată
 
-## Capitolul 16
+`expirationdate` este null în căutarea peviitor, deși payloadul include data de expirare. Scraperul filtrează local ofertele expirate și semnalează diferența în stare. Această limitare a backendului rămâne deschisă.
 
-În fișierele generate și în datele pregătite pentru upload nu există descrieri, persoane de contact, e-mailuri, telefoane, adrese stradale, CV-uri, date de candidați sau aplicații. Nu sunt salvate răspunsurile HTTP brute. După adaptarea la modelul colegei, JSON-ul complet este citit în memorie, apoi `fetch_offers` selectează numai câmpurile necesare și `convert_offer` construiește jobul separat. Testele offline au fost rulate din nou după modificare. Proba reală de dry-run de mai sus a fost efectuată înaintea acestei adaptări. Nu se afirmă absența datelor excluse din memoria temporară.
+## Următorii pași
 
-## Limitare API peviitor
-
-Implementarea publică a uploadului nu transmitea `expirationdate` către Solr. Expirarea este folosită local pentru filtrare; persistența în peviitor trebuie verificată după un upload real. Vezi explicația din README.
+Trimiterea corecției și a raportului în repository-ul GitHub existent, apoi activarea uploadului programat și verificarea primei rulări GitHub Actions.
