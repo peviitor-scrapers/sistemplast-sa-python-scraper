@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 15
     env:
       TZ: Europe/Bucharest
-      DELETE_CONFIRMED: ${{ github.event_name == 'workflow_dispatch' && inputs.delete }}
+      DELETE_CONFIRMED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.delete) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -35,6 +35,17 @@ jobs:
           key: sistemplast-state-v1-deep-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             sistemplast-state-v1-
+      - name: Restore confirmed initial publication audit
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          audit = Path('data/uploaded_urls.txt')
+          initial = Path('config/managed-urls.txt').read_text(encoding='utf-8').splitlines()
+          existing = audit.read_text(encoding='utf-8').splitlines() if audit.exists() else []
+          audit.parent.mkdir(parents=True, exist_ok=True)
+          audit.write_text('\n'.join(sorted(set(initial + existing))) + '\n', encoding='utf-8')
+          PY
       - name: Offline tests
         run: python -X utf8 -m unittest discover -s tests -v
       - name: Validate and optionally clean up confirmed jobs

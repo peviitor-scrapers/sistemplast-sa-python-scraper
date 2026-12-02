@@ -63,7 +63,8 @@ def run(*, upload=False, data_dir=DATA_DIR, max_age=DEFAULT_MAX_AGE, page_size=1
         write_json(Path(data_dir) / "jobs.json", jobs)
         write_json(Path(data_dir) / "upload-preview.json", candidates)
         store.save()
-        if upload and candidates:
+        # Ensure company core even when there are no new offers to publish.
+        if upload:
             if company is None:
                 if validation["status"] != "active" or validation["mode"] not in ("fresh", "cache"):
                     raise ScraperError("Company creation requires a fresh or current cached registry validation.")
@@ -77,6 +78,7 @@ def run(*, upload=False, data_dir=DATA_DIR, max_age=DEFAULT_MAX_AGE, page_size=1
                     time.sleep(attempt + 1)
                 if company is None:
                     raise ScraperError("Company creation was not confirmed; no jobs were uploaded.")
+                state["company_exists"] = True
             for job in candidates:
                 if job not in pending:
                     pending.append(job)

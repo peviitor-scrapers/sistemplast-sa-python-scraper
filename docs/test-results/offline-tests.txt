@@ -38,8 +38,10 @@ test_verification_accepts_country_enrichment_but_requires_submitted_city (test_s
 test_verification_requires_identity_and_optional_location_and_workmode (test_scraper.ApiTests.test_verification_requires_identity_and_optional_location_and_workmode) ... ok
 test_company_identity_conflict_aborts_before_upload (test_scraper.RunnerTests.test_company_identity_conflict_aborts_before_upload) ... ok
 test_corrupt_state_is_preserved_instead_of_reset (test_scraper.RunnerTests.test_corrupt_state_is_preserved_instead_of_reset) ... ok
+test_dry_run_without_offers_does_not_create_company (test_scraper.RunnerTests.test_dry_run_without_offers_does_not_create_company) ... ok
 test_interrupted_upload_is_recovered_without_second_publication (test_scraper.RunnerTests.test_interrupted_upload_is_recovered_without_second_publication) ... ok
-test_no_active_offer_does_not_create_company_or_upload (test_scraper.RunnerTests.test_no_active_offer_does_not_create_company_or_upload) ... ok
+test_missing_company_is_restored_when_job_is_already_indexed (test_scraper.RunnerTests.test_missing_company_is_restored_when_job_is_already_indexed) ... ok
+test_no_active_offer_ensures_company_without_upload (test_scraper.RunnerTests.test_no_active_offer_ensures_company_without_upload) ... ok
 test_recovery_keeps_pending_when_optional_field_verification_still_fails (test_scraper.RunnerTests.test_recovery_keeps_pending_when_optional_field_verification_still_fails) ... ok
 test_unavailable_job_page_prevents_mutation (test_scraper.RunnerTests.test_unavailable_job_page_prevents_mutation) ... ok
 test_upload_audit_stops_republication_if_search_no_longer_returns_job (test_scraper.RunnerTests.test_upload_audit_stops_republication_if_search_no_longer_returns_job) ... ok
@@ -50,6 +52,6 @@ test_pagination_fetches_every_offer_and_filters_by_cui_each_time (test_scraper.S
 test_pagination_refuses_repeated_page_or_id_or_missing_rows (test_scraper.SourceTests.test_pagination_refuses_repeated_page_or_id_or_missing_rows) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 0.577s
+Ran 52 tests in 0.742s
 
 OK

@@ -19,7 +19,7 @@ python -m src.validate_jobs --delete
 
 Sunt verificate ofertele ANOFM, CUI-ul, expirarea, posturile disponibile și URL-ul. Curățarea vizează numai URL-uri ANOFM din auditul acestui scraper, cu identitate și `scraperFile` corecte. Dispariția din listă cere două verificări separate de cel puțin 24 de ore. Erorile de rețea sau datele ambigue nu autorizează ștergerea. Rezultatul ștergerii este confirmat în căutare; auditul istoric este păstrat.
 
-Workflow **Deep Validate Jobs**: zilnic fără ștergere; manual se poate activa `delete`. Raport: `data/deep-validation.json`. Fără audit disponibil pe runner, joburile sunt omise de la curățare. Cache-ul GitHub poate expira; păstrează `data/` local.
+Workflow **Deep Validate Jobs**: zilnic la 07:30 UTC, cu ștergerea ofertelor eligibile activată. La pornirea manuală, `delete` rămâne opțional. Raport: `data/deep-validation.json`. Auditul publicației inițiale confirmate este în `config/managed-urls.txt` și este combinat cu auditul din cache; celelalte URL-uri necesită auditul disponibil pe runner. Cache-ul GitHub poate expira; păstrează `data/` local.
 
 ## Recuperarea firmei
 
@@ -29,6 +29,8 @@ python -m src.recover_company --apply
 ```
 
 Reface firma lipsă sau câmpurile necesare necompletate, păstrează metadatele existente și confirmă rezultatul. Nu publică/șterge joburi. Workflow **Recovery from DISASTER**: exclusiv manual, `apply` dezactivat implicit. Raport: `data/recovery-report.json`.
+
+În **Oportunitati si Cariere**, modul de publicare asigură automat firma în core chiar dacă nu există oferte noi sau toate sunt deja indexate. Dry-run-ul nu modifică firma.
 
 ## Verificarea șablonului
 

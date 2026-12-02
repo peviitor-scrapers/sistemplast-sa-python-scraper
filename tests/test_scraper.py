@@ -266,15 +266,35 @@ class RunnerTests(unittest.TestCase):
         self.assertNotIn("save_company", api.events)
         self.assertNotIn("upload", api.events)
 
-    def test_no_active_offer_does_not_create_company_or_upload(self):
+    def test_no_active_offer_ensures_company_without_upload(self):
         source = SourceClient()
         source.json = Mock(return_value={"statusCode": 200, "current": 1, "total": 0, "rows": []})
         api = PublishingFake()
         with tempfile.TemporaryDirectory() as directory:
             result = run(upload=True, data_dir=directory, client=source, peviitor=api, today=TODAY)
             self.assertEqual(result["jobs"], [])
-        self.assertNotIn("save_company", api.events)
+            self.assertTrue(result["state"]["company_exists"])
+        self.assertIn("save_company", api.events)
         self.assertNotIn("upload", api.events)
+
+    def test_missing_company_is_restored_when_job_is_already_indexed(self):
+        api = PublishingFake()
+        expected = job()
+        api.jobs[expected["url"]] = expected
+        with tempfile.TemporaryDirectory() as directory:
+            result = run(upload=True, data_dir=directory, client=SourceClient(), peviitor=api, today=TODAY)
+            self.assertTrue(result["state"]["company_exists"])
+            self.assertEqual(result["state"]["planned_uploads"], 0)
+        self.assertIn("save_company", api.events)
+        self.assertNotIn("upload", api.events)
+
+    def test_dry_run_without_offers_does_not_create_company(self):
+        source = SourceClient()
+        source.json = Mock(return_value={"statusCode": 200, "current": 1, "total": 0, "rows": []})
+        api = PublishingFake()
+        with tempfile.TemporaryDirectory() as directory:
+            run(data_dir=directory, client=source, peviitor=api, today=TODAY)
+        self.assertNotIn("save_company", api.events)
 
     def test_corrupt_state_is_preserved_instead_of_reset(self):
         with tempfile.TemporaryDirectory() as directory:
