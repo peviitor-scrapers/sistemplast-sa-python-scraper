@@ -1,7 +1,7 @@
 # SISTEMPLAST SA — scraper Python
 
-[![Tests](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml)
-[![ANOFM scraper](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml)
+[![Automation Tests](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/tests.yml)
+[![Oportunitati si Cariere](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml/badge.svg)](https://github.com/peviitor-scrapers/sistemplast-sa-python-scraper/actions/workflows/scraper.yml)
 [![Version](https://img.shields.io/badge/version-0.3.0-blue)](CHANGELOG.md)
 [![Test Results](https://img.shields.io/badge/test--results-HTML-9b59b6)](https://peviitor-scrapers.github.io/sistemplast-sa-python-scraper/test-results/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ['ANOFM scraper']
+    workflows: ['Oportunitati si Cariere']
     types: [completed]
     branches: [main]
 
